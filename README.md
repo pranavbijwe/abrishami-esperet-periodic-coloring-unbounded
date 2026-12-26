@@ -107,8 +107,6 @@ Requirements: Python 3 (standard library only) and Lean 4.37.1 on `PATH`. No ext
 - `verify/verify_abrishami.py` — exact integer verifier with full automorphism enumeration, depth-3 fragments, $`3`$-gadget ball, cocycle law, and 7/7 Red-Beam controls.
 - `verify/audit_lean.py` — strict mechanical Lean audit (forbidden tokens, `autoImplicit`, exhaustive `#print axioms`, anti-vacuity).
 - `verify/replay.sh` — one-command replay.
-- `DECISION_CARD.md` — frozen primary-source conventions.
-- `STATE.md`, `PACKAGER_DONE.md` — packaging status and metrics.
 
 ---
 
