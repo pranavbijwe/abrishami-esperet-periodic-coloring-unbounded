@@ -81,6 +81,11 @@ Full details, including all edge cases and the explicit $`K_{n+1}`$ quotient, ar
 | `bash verify/replay.sh` | Runs verifier + Lean compile + strict `audit_lean.py --strict-warnings --require-autoimplicit-false` | exit 0 |
 | Live `gh api /markdown` | GFM rendering of `README.md` and `PROOF.md` | zero raw dollars, zero raw TeX, zero TeX operator-name macros, valid tables |
 
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/AbrishamiPeriodicColoring.lean`, zero Mathlib):** defines the finite crown-cone gadget $`H_n = \mathrm{cone}(K_{n,n} - M)`$ (`CrownVert`, `adj`, `adj_symm`, `adj_irrefl`) and proves its proper $`3`$-coloring (`color3_proper`), exact degrees in $`H_n`$ and external-degree counts in $`G_n`$ with strict separation $`n < n+1 < 2n+1`$ (`degH_center`, `degH_side`, `degG_center`, `degG_port`, `degG_nonport`, `degree_separation`), the deck involution `tau` and complete quotient $`K_{n+1}`$ (`qAdj_iff_ne`), the explicit `tau`-invariant proper $`(n+1)`$-coloring (`colorN1_proper`, `colorN1_tau_invariant`), `Fin` pigeonhole (`fin_pigeonhole`), the rigid-swap and forced $`(n+1)`$-clique lower-bound theorems (`rigid_swap`, `swap_forced_clique`, `no_swap_invariant_fin`, `no_tau_invariant_fin`), the abstract $`\mathbb{Z}/2\mathbb{Z}`$-cocycle lift homomorphism law (`CocycleData.lift_mul`), and concrete kernel checks at $`n = 3, 4`$.
+- **Proved in prose / verified computationally outside Lean 4:** Lean 4 does **not** define the infinite graph $`G_n`$ over $`\vec{T}_3`$, general chromatic or periodic chromatic numbers ($`\chi(G)`$, $`\chi_{\mathrm{per}}(G)`$), quasi-transitivity, or $`\mathrm{Aut}(G_n)`$, nor does it formalize canonical degree-based recovery of $`\vec{T}_3`$ and each gadget $`H_n^{(v)}`$ from an arbitrary automorphism of $`G_n`$, the Busemann-height swap lemma on $`\vec{T}_3`$, or the orbit count of the lifted $`\mathrm{Aut}(\vec{T}_3)`$-action. Those global infinite-graph arguments are proved in [`PROOF.md`](PROOF.md) and tested on finite fragments ($`n = 3, 4, 5, 6`$) and Red-Beam controls in [`verify/verify_abrishami.py`](verify/verify_abrishami.py).
+
 ---
 
 ## Reproduce
